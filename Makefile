@@ -13,7 +13,20 @@ LDFLAGS  = 	-Llib/my
 
 LDLIBS   = 	-lmy
 
-SRC 	=	src/my_radar.c
+GFLAGS	=	-lcsfml-graphics -lcsfml-window -lcsfml-system -lcsfml-audio
+
+SRC 	=	src/main.c	\
+			src/my_radar.c	\
+			src/action/analyse_events_game.c	\
+			src/display/display_background.c	\
+			src/display/display_game.c	\
+			src/init/init_csfml.c	\
+			src/menu/game_menu.c	\
+			src/parsing/count_element.c	\
+			src/parsing/read_file.c	\
+
+TEST_SRC	=	src/my_radar.c	\
+				src/init/init_csfml.c	\
 
 OBJ_DIR	=	obj
 
@@ -21,45 +34,101 @@ OBJ	 = 	$(SRC:src/%.c=$(OBJ_DIR)/%.o)
 
 NAME	 = 	my_radar
 
+TEST_NAME	=	unit_tests
+
+RED	=	\033[0;31m
+
+GREEN =	\033[2;32m
+
+CYAN	=	\033[1;36m
+
+BLUE	=	\033[0;34m
+
+WHITE	=	\033[0;37m
+
+NC	=	\033[0m
+
 all: 	$(NAME)
 
 $(NAME):	$(OBJ)
-	make -C lib/my/
-	$(CC) -o $(NAME) $(OBJ) $(LDFLAGS) $(LDLIBS)
+	@make --no-print-directory display_complete param="Compilation"
+	@make --no-print-directory -C lib/my/
+	@make --no-print-directory display_complete param="Lib"
+	@$(CC) -o $(NAME) $(OBJ) $(LDFLAGS) $(LDLIBS) $(GFLAGS)
 
 $(OBJ_DIR)/%.o: src/%.c
 	@mkdir -p $(dir $@)
-	$(CC) $(CFLAGS) -c $< -o $@
+	@$(CC) $(CFLAGS) -c $< -o $@ && echo "${CYAN}[ OK ]${WHITE} $< ${NC}" || (echo "${RED}[ KO ]${WHITE} $< ${NC}" && exit 1)
 
 .NOTPARALLEL: debug
 debug: CFLAGS += -g
-debug: fclean $(OBJ)
-	make -C lib/my/
-	$(CC) -o $(NAME) $(OBJ) $(LDFLAGS) $(LDLIBS) $(GFLAGS)
+debug: $(OBJ)
+	@make --no-print-directory display_complete param="Compilation"
+	@make --no-print-directory -C lib/my/
+	@make --no-print-directory display_complete param="Lib"
+	@$(CC) -o $(NAME) $(OBJ) $(LDFLAGS) $(LDLIBS) $(GFLAGS)
 
 .NOTPARALLEL: codingstyle
 codingstyle: CC = epiclang
 codingstyle: CFLAGS += -Wall -Wextra -Werror
 codingstyle: fclean $(OBJ)
-	make -C lib/my/
-	$(CC) -o $(NAME) $(OBJ) $(LDFLAGS) $(LDLIBS) $(GFLAGS)
+	@make --no-print-directory display_complete param="Compilation"
+	@make --no-print-directory -C lib/my/
+	@make --no-print-directory display_complete param="Lib"
+	@$(CC) -o $(NAME) $(OBJ) $(LDFLAGS) $(LDLIBS) $(GFLAGS)
 
 .NOTPARALLEL: fanalyzer
 fanalyzer: CC = gcc -fanalyzer
 fanalyzer: fclean $(OBJ)
-	make -C lib/my/
-	$(CC) -o $(NAME) $(OBJ) $(LDFLAGS) $(LDLIBS) $(GFLAGS)
+	@make --no-print-directory display_complete param="Compilation"
+	@make --no-print-directory -C lib/my/
+	@make --no-print-directory display_complete param="Lib"
+	@$(CC) -o $(NAME) $(OBJ) $(LDFLAGS) $(LDLIBS) $(GFLAGS)
+
+.NOTPARALLEL: sudo
+sudo:	$(NAME)
+	@sudo chown root $(NAME)
+	@sudo chmod +s $(NAME)
+	@make --no-print-directory display_complete param="Perm"
+
+.NOTPARALLEL: unit_tests
+unit_tests: CC = gcc
+unit_tests: $(OBJ) $(NAME)
+	@$(CC) -o $(TEST_NAME) $(TEST_SRC) test/unit_test.c $(CFLAGS) $(LDFLAGS) $(LDLIBS) --coverage -lcriterion
+	@make --no-print-directory display_complete param="Unit test"
+
+.NOTPARALLEL: tests_run
+tests_run: CC = gcc
+tests_run: $(OBJ) $(NAME) unit_tests
+	@./$(TEST_NAME)
+	@make --no-print-directory display_complete param="Test run"
+
+.NOTPARALLEL: coverage
+coverage: CC = gcc
+coverage: tests_run
+	gcovr .
+	@make --no-print-directory display_complete param="Coverage"
 
 clean:
-	rm -rf $(OBJ_DIR)
-	make clean -C lib/my/
+	@rm -rf $(OBJ_DIR)
+	@make clean --no-print-directory -C lib/my/
+	@make --no-print-directory display_complete param="Clean"
 
 fclean: clean
-	rm -rf $(NAME)
-	rm -rf ./$(NAME)
-	make fclean -C lib/my
+	@rm -rf $(NAME)
+	@rm -rf ./$(NAME)
+	@rm -f *.gcno
+	@rm -f *.gcda
+	@rm -f $(TEST_NAME)
+	@make fclean --no-print-directory -C lib/my
+	@make --no-print-directory display_complete param="Fclean"
+
+display_complete:
+	@echo "${BLUE}=======================${NC}"
+	@echo "${CYAN}$(param) complete${NC}"
+	@echo "${BLUE}=======================${NC}"
 
 .NOTPARALLEL: re
 re: 	fclean all
 
-.PHONY: all debug codingstyle clean fclean re
+.PHONY: all debug codingstyle clean fclean re sudo

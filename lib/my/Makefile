@@ -26,7 +26,6 @@ SRC	=	my_compute_power_rec.c		\
 		my_str_isnum.c			\
 		my_str_isprintable.c		\
 		my_str_isupper.c		\
-		my_str_to_word_array.c		\
 		my_strcapitalize.c		\
 		my_strcat.c			\
 		my_strcmp.c			\
@@ -60,8 +59,13 @@ SRC	=	my_compute_power_rec.c		\
 		my_countsnbr_base.c		\
 		mini_printf.c		\
 		my_putstr_error.c	\
+		my_strcharlen.c	\
+		my_array_len.c	\
+		my_string_is_alphanum.c	\
 
-OBJ	=	$(SRC:.c=.o)
+OBJ_DIR	=	obj
+
+OBJ	 = 	$(SRC:.c=.o)
 
 CFLAGS	=	-Iinclude/
 
@@ -69,27 +73,42 @@ NAME	=	libmy.a
 
 H_NAME	=	my.h
 
+RED	=	\033[0;31m
+
+GREEN =	\033[1;32m
+
+CYAN	=	\033[1;36m
+
+BLUE	=	\033[0;34m
+
+WHITE	=	\033[0;37m
+
+NC	=	\033[0m
+
 all:	$(NAME)
 
 $(NAME):	$(OBJ)
-	ar cr $(NAME) $(OBJ)
+	@ar cr $(NAME) $(OBJ)
+
+.c.o: 
+	@$(CC) $(CFLAGS) -c $< -o $@ && echo "${CYAN}[ OK ]${WHITE} $< ${NC}" || echo "${RED}[ KO ]${WHITE} $< ${NC}"
 
 .NOTPARALLEL: debug
 debug: CFLAGS += -g
 debug: fclean $(OBJ)
-	ar cr $(NAME) $(OBJ)
+	@ar cr $(NAME) $(OBJ)
 
 .NOTPARALLEL: codingstyle
 codingstyle: CC = epiclang
 codingstyle: CFLAGS += -Wall -Wextra
 codingstyle: fclean $(OBJ)
-	ar cr $(NAME) $(OBJ)
+	@ar cr $(NAME) $(OBJ)
 
 clean:
-	rm -f $(OBJ)
+	@rm -f *.o
 
 fclean:	clean
-	rm -f $(NAME)
+	@rm -f $(NAME)
 
 .NOTPARALLEL: re
 re:	fclean all

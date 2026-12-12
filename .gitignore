@@ -1,3 +1,11 @@
 my_radar
+obj
 *.o
+libmy.a
+*.gcno
+*.gcda
 bootstrap
+unit_tests
+test_perso
+test_fonctionel.sh
+val

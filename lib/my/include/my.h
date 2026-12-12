@@ -38,11 +38,10 @@ char *my_strncpy(char *dest, char const *src, int n);
 char *my_strstr(char *str, char const *to_find);
 char *my_strupcase(char *str);
 void my_swap(int *a, int *b);
-char **my_str_to_word_array(char const *str);
 int my_show_word_array(char *const *tab);
 char *my_strdup(char const *src);
 int my_strletter(char const *str);
-int my_str_isalphnum(char const str);
+int my_str_is_alphnum(char const str);
 void my_putfloat(float nb);
 int my_putnbr_base(int nbr, char const *base);
 int my_countnbr_base(int nbr, char const *base);
@@ -61,5 +60,8 @@ int my_put_sunsignednbr(short unsigned int nb);
 int my_putsnbr_base(short int nbr, char const *base);
 int mini_printf(const char *format, ...);
 int my_putstr_error(char const *str);
+int my_strcharlen(char *str, char end);
+int my_array_len(char **array);
+int my_string_is_alphanum(char *string);
 
 #endif // MY_H
