@@ -51,5 +51,7 @@ void init_csfml(my_radar_t *radar)
     init_clock(&radar->clock);
     init_background(&radar->background);
     radar->plane_texture = sfTexture_createFromFile(PLANE_SPRITE_PATH, NULL);
+    radar->plane_array = NULL;
     radar->tower_texture = sfTexture_createFromFile(TOWER_SPRITE_PATH, NULL);
+    radar->tower_array = NULL;
 }

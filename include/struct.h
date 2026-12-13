@@ -36,15 +36,18 @@ typedef struct plane_s {
     sfSprite *sprite;
     sfVector2f movement;
     sfVector2f base;
+    sfVector2f arrival;
     sfIntRect rect;
+    int speed;
+    int delay;
     int is_alive;
 } plane_t;
 
 typedef struct tower_s {
     sfSprite *sprite;
-    sfVector2f movement;
     sfVector2f base;
     sfIntRect rect;
+    int radius;
 } tower_t;
 
 typedef struct background_s {

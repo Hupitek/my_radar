@@ -23,5 +23,5 @@
 
 void display_background(window_t *window, background_t *background)
 {
-    sfRenderWindow_drawSprite(window->wnd, background->sprite, NULL);
+    display_sprite(window->wnd, background->sprite);
 }

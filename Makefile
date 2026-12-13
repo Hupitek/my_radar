@@ -20,9 +20,17 @@ SRC 	=	src/main.c	\
 			src/action/analyse_events_game.c	\
 			src/display/display_background.c	\
 			src/display/display_game.c	\
+			src/display/display_h_flag.c	\
+			src/display/display_planes.c	\
+			src/display/display_sprite.c	\
+			src/display/display_towers.c	\
+			src/display/display_usage.c	\
 			src/init/init_csfml.c	\
+			src/init/init_plane.c	\
+			src/init/init_tower.c	\
 			src/menu/game_menu.c	\
 			src/parsing/count_element.c	\
+			src/parsing/fill_array.c	\
 			src/parsing/read_file.c	\
 
 TEST_SRC	=	src/my_radar.c	\
@@ -58,7 +66,7 @@ $(NAME):	$(OBJ)
 
 $(OBJ_DIR)/%.o: src/%.c
 	@mkdir -p $(dir $@)
-	@$(CC) $(CFLAGS) -c $< -o $@ && echo "${CYAN}[ OK ]${WHITE} $< ${NC}" || (echo "${RED}[ KO ]${WHITE} $< ${NC}" && exit 1)
+	@($(CC) $(CFLAGS) -c $< -o $@ && echo "${CYAN}[ OK ]${WHITE} $< ${NC}") || (echo "${RED}[ KO ]${WHITE} $< ${NC}" && exit 1)
 
 .NOTPARALLEL: debug
 debug: CFLAGS += -g

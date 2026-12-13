@@ -63,5 +63,7 @@ int my_putstr_error(char const *str);
 int my_strcharlen(char *str, char end);
 int my_array_len(char **array);
 int my_string_is_alphanum(char *string);
+char **my_str_to_word_array(char const *str);
+int my_string_isnum(char *string);
 
 #endif // MY_H

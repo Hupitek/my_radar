@@ -1,0 +1,2 @@
+./my_radar: bad arguments: 0 given but 84 is required
+retry with -h
