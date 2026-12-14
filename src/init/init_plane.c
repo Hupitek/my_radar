@@ -31,19 +31,43 @@ void init_rect(sfIntRect *rect)
     rect->size.y = 20;
 }
 
-void init_plane(sfTexture *texture, plane_t *plane, char *line)
+void init_plane_data(plane_t *plane, char *line)
 {
     char **arg = my_str_to_word_array(line);
 
-    plane->base.x = my_getnbr(arg[1]);
-    plane->base.y = my_getnbr(arg[2]);
+    plane->takeof.x = my_getnbr(arg[1]);
+    plane->takeof.y = my_getnbr(arg[2]);
     plane->arrival.x = my_getnbr(arg[3]);
     plane->arrival.y = my_getnbr(arg[4]);
     plane->speed = my_getnbr(arg[5]);
     plane->delay = my_getnbr(arg[6]);
+    free(arg);
+}
+
+void init_hitbox(plane_t *plane)
+{
+    sfVector2f size;
+    sfVector2f pos;
+
+    size.x = 20;
+    size.y = 20;
+    pos.x = plane->takeof.x;
+    pos.y = plane->takeof.y;
+    plane->hitbox = sfRectangleShape_create();
+    sfRectangleShape_setSize(plane->hitbox, size);
+    sfRectangleShape_setPosition(plane->hitbox, pos);
+    sfRectangleShape_setFillColor(plane->hitbox, sfTransparent);
+    sfRectangleShape_setOutlineColor(plane->hitbox, sfBlue);
+    sfRectangleShape_setOutlineThickness(plane->hitbox, 2);
+}
+
+void init_plane(sfTexture *texture, plane_t *plane, char *line)
+{
+    init_plane_data(plane, line);
+    init_hitbox(plane);
     plane->sprite = sfSprite_create(texture);
+    plane->state = OPERATIONAL;
     init_rect(&plane->rect);
     sfSprite_setTextureRect(plane->sprite, plane->rect);
-    sfSprite_setPosition(plane->sprite, plane->base);
-    free(arg);
+    sfSprite_setPosition(plane->sprite, plane->takeof);
 }

@@ -32,7 +32,7 @@ void check_line(char *line, my_radar_t *radar, int *p_i, int *t_i)
     }
     if (line[0] == 'T') {
         init_tower(radar->tower_texture, &radar->tower_array[*t_i], line);
-        t_i += 1;
+        *t_i += 1;
     }
 }
 

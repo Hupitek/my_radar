@@ -21,7 +21,7 @@ int check_plane_line(char **args)
 {
     if (my_array_len(args) != 7)
         return ERROR_EXIT;
-    for (int i = 1; args[i] != NULL;) {
+    for (int i = 1; args[i] != NULL; i++) {
         if (my_string_isnum(args[i]) == 0)
             return ERROR_EXIT;
     }
@@ -33,7 +33,7 @@ int check_tower_line(char **args)
 {
     if (my_array_len(args) != 4)
         return ERROR_EXIT;
-    for (int i = 1; args[i] != NULL;) {
+    for (int i = 1; args[i] != NULL; i++) {
         if (my_string_isnum(args[i]) == 0)
             return ERROR_EXIT;
     }
@@ -45,12 +45,12 @@ int check_line(char *line, int *nb_plane, int *nb_tower)
 {
     char **arg = my_str_to_word_array(line);
 
-    if (line[0] == 'A') {
+    if (my_strlen(arg[0]) == 1 && arg[0][0] == 'A') {
         if (check_plane_line(arg) == ERROR_EXIT)
             return ERROR_EXIT;
         *nb_plane += 1;
     }
-    if (line[0] == 'T') {
+    if (my_strlen(arg[0]) == 1 && arg[0][0] == 'T') {
         if (check_tower_line(arg) == ERROR_EXIT)
             return ERROR_EXIT;
         *nb_tower += 1;

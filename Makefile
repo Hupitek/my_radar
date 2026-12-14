@@ -18,10 +18,13 @@ GFLAGS	=	-lcsfml-graphics -lcsfml-window -lcsfml-system -lcsfml-audio
 SRC 	=	src/main.c	\
 			src/my_radar.c	\
 			src/action/analyse_events_game.c	\
+			src/action/manage_hitbox.c	\
 			src/display/display_background.c	\
+			src/display/display_circle.c	\
 			src/display/display_game.c	\
 			src/display/display_h_flag.c	\
 			src/display/display_planes.c	\
+			src/display/display_rectangle.c	\
 			src/display/display_sprite.c	\
 			src/display/display_towers.c	\
 			src/display/display_usage.c	\

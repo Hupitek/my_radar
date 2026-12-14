@@ -31,15 +31,38 @@ void init_rect(sfIntRect *rect)
     rect->size.y = 20;
 }
 
-void init_tower(sfTexture *texture, tower_t *tower, char *line)
+static
+void init_tower_data(tower_t *tower, char *line)
 {
     char **arg = my_str_to_word_array(line);
 
-    tower->base.x = my_getnbr(arg[1]);
-    tower->base.y = my_getnbr(arg[2]);
+    tower->position.x = my_getnbr(arg[1]);
+    tower->position.y = my_getnbr(arg[2]);
     tower->radius = my_getnbr(arg[3]);
+    free(arg);
+}
+
+static
+void init_hitbox(tower_t *tower)
+{
+    sfVector2f pos;
+
+    pos.x = tower->position.x - tower->radius + 10;
+    pos.y = tower->position.y - tower->radius + 10;
+    tower->hitbox = sfCircleShape_create();
+    sfCircleShape_setPosition(tower->hitbox, pos);
+    sfCircleShape_setRadius(tower->hitbox, tower->radius);
+    sfCircleShape_setFillColor(tower->hitbox, sfTransparent);
+    sfCircleShape_setOutlineColor(tower->hitbox, sfBlue);
+    sfCircleShape_setOutlineThickness(tower->hitbox, 2);
+}
+
+void init_tower(sfTexture *texture, tower_t *tower, char *line)
+{
+    init_tower_data(tower, line);
+    init_hitbox(tower);
     tower->sprite = sfSprite_create(texture);
     init_rect(&tower->rect);
     sfSprite_setTextureRect(tower->sprite, tower->rect);
-    sfSprite_setPosition(tower->sprite, tower->base);
+    sfSprite_setPosition(tower->sprite, tower->position);
 }

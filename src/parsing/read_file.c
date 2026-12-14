@@ -17,6 +17,7 @@
 #include <CSFML/Window/WindowBase.h>
 #include <CSFML/Audio.h>
 #include <time.h>
+#include <stdio.h>
 #include "struct.h"
 #include "macro.h"
 #include "return_macro.h"

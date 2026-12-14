@@ -23,6 +23,10 @@
 
 void display_planes(my_radar_t *radar)
 {
-    for (int i = 0; radar->plane_array[i].sprite != NULL; i++)
-        display_sprite(radar->window.wnd, radar->plane_array[i].sprite);
+    for (int i = 0; radar->plane_array[i].sprite != NULL; i++) {
+        if (radar->plane_array[i].state == OPERATIONAL)
+            display_sprite(radar->window.wnd, radar->plane_array[i].sprite);
+        if (radar->hitbox == ON)
+            display_rectangle(radar->window.wnd, radar->plane_array[i].hitbox);
+    }
 }

@@ -11,10 +11,13 @@
 
 int my_radar(char *file_path);
 void analyse_events_game(my_radar_t *radar);
+void manage_hitbox(my_radar_t *radar);
 void display_background(window_t *window, background_t *background);
+void display_circle(sfRenderWindow *window, sfCircleShape *circle);
 void display_game(my_radar_t *radar);
 int display_h_flag(void);
 void display_planes(my_radar_t *radar);
+void display_rectangle(sfRenderWindow *window, sfRectangleShape *rectangle);
 void display_sprite(sfRenderWindow *window, sfSprite *sprite);
 void display_towers(my_radar_t *radar);
 int display_usage(void);

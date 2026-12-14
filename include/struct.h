@@ -20,6 +20,16 @@
     #include <CSFML/Audio.h>
     #include <time.h>
 
+typedef enum {
+    DESTROY,
+    OPERATIONAL
+} state_t;
+
+typedef enum {
+    ON,
+    OFF
+} hitbox_t;
+
 typedef struct window_s {
     sfVideoMode video_mode;
     sfRenderWindow *wnd;
@@ -35,18 +45,20 @@ typedef struct my_clock_s {
 typedef struct plane_s {
     sfSprite *sprite;
     sfVector2f movement;
-    sfVector2f base;
+    sfVector2f takeof;
     sfVector2f arrival;
     sfIntRect rect;
+    state_t state;
+    sfRectangleShape *hitbox;
     int speed;
     int delay;
-    int is_alive;
 } plane_t;
 
 typedef struct tower_s {
     sfSprite *sprite;
-    sfVector2f base;
+    sfVector2f position;
     sfIntRect rect;
+    sfCircleShape *hitbox;
     int radius;
 } tower_t;
 
@@ -63,6 +75,7 @@ typedef struct my_radar_s {
     sfTexture *tower_texture;
     tower_t *tower_array;
     background_t background;
+    hitbox_t hitbox;
 } my_radar_t;
 
 #endif /* !STRUCT_H_ */

@@ -5,6 +5,7 @@
 ** main
 */
 
+#include <stdio.h>
 #include "func_my_radar.h"
 #include "return_macro.h"
 #include "../lib/my/include/my.h"
