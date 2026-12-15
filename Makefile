@@ -11,23 +11,27 @@ CFLAGS 	=	-Iinclude/
 
 LDFLAGS  = 	-Llib/my
 
-LDLIBS   = 	-lmy
+LDLIBS   = 	-lmy -lm
 
 GFLAGS	=	-lcsfml-graphics -lcsfml-window -lcsfml-system -lcsfml-audio
 
 SRC 	=	src/main.c	\
 			src/my_radar.c	\
 			src/action/analyse_events_game.c	\
+			src/action/hash_algo.c	\
 			src/action/manage_hitbox.c	\
+			src/collision/colision_rectangle.c	\
 			src/display/display_background.c	\
 			src/display/display_circle.c	\
 			src/display/display_game.c	\
 			src/display/display_h_flag.c	\
+			src/display/display_hash_grid.c	\
 			src/display/display_planes.c	\
 			src/display/display_rectangle.c	\
 			src/display/display_sprite.c	\
 			src/display/display_towers.c	\
 			src/display/display_usage.c	\
+			src/init/init_hash_grid.c	\
 			src/init/init_csfml.c	\
 			src/init/init_plane.c	\
 			src/init/init_tower.c	\

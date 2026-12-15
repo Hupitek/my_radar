@@ -67,6 +67,12 @@ typedef struct background_s {
     sfSprite *sprite;
 } background_t;
 
+typedef struct grid_s {
+    sfRectangleShape *area;
+    // unsigned int nb_circles;
+    // sfCircleShape **circles;
+} grid_t;
+
 typedef struct my_radar_s {
     window_t window;
     my_clock_t clock;
@@ -76,6 +82,7 @@ typedef struct my_radar_s {
     tower_t *tower_array;
     background_t background;
     hitbox_t hitbox;
+    grid_t *hash_grid;
 } my_radar_t;
 
 #endif /* !STRUCT_H_ */

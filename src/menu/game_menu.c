@@ -17,13 +17,20 @@
 #include <CSFML/Window/WindowBase.h>
 #include <CSFML/Audio.h>
 #include <time.h>
+#include <stdio.h>
 #include "func_my_radar.h"
 #include "struct.h"
 #include "macro.h"
 
 void game_menu(my_radar_t *radar)
 {
+    sfVector2f pos;
+
     while (sfRenderWindow_pollEvent(radar->window.wnd, &radar->window.event))
         analyse_events_game(radar);
     display_game(radar);
+    for (int i = 0; radar->plane_array[i].sprite != NULL; i++) {
+        pos = sfSprite_getPosition(radar->plane_array[i].sprite);
+        // printf("case: %d\n", hash_algo((int)pos.x, (int)pos.y));
+    }
 }

@@ -23,14 +23,6 @@
 #include "../../lib/my/include/my.h"
 
 static
-void init_rect(sfIntRect *rect)
-{
-    rect->position.x = 0;
-    rect->position.y = 0;
-    rect->size.x = 20;
-    rect->size.y = 20;
-}
-
 void init_plane_data(plane_t *plane, char *line)
 {
     char **arg = my_str_to_word_array(line);
@@ -44,6 +36,7 @@ void init_plane_data(plane_t *plane, char *line)
     free(arg);
 }
 
+static
 void init_hitbox(plane_t *plane)
 {
     sfVector2f size;
@@ -67,7 +60,5 @@ void init_plane(sfTexture *texture, plane_t *plane, char *line)
     init_hitbox(plane);
     plane->sprite = sfSprite_create(texture);
     plane->state = OPERATIONAL;
-    init_rect(&plane->rect);
-    sfSprite_setTextureRect(plane->sprite, plane->rect);
     sfSprite_setPosition(plane->sprite, plane->takeof);
 }

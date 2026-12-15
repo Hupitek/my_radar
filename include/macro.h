@@ -15,5 +15,8 @@
     #define TOWER_SPRITE_PATH "assets/sprite/tower.png"
     #define USAGE_PATH "src/usage.txt"
     #define H_FLAG_PATH "src/h_flag.txt"
+    #define PRIME_NB_1 73856093
+    #define PRIME_NB_2 19349653
+    #define NB_GRID 15 * 15
 
 #endif /* !MACRO_H_ */
