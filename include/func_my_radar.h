@@ -24,6 +24,7 @@ void display_rectangle(sfRenderWindow *window, sfRectangleShape *rectangle);
 void display_sprite(sfRenderWindow *window, sfSprite *sprite);
 void display_towers(my_radar_t *radar);
 int display_usage(void);
+void draw_nb(sfRenderWindow *window, sfText *text, int nb);
 void init_csfml(my_radar_t *radar);
 int init_hash_grid(my_radar_t *radar);
 void init_plane(sfTexture *texture, plane_t *plane, char *line);

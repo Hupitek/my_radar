@@ -31,7 +31,7 @@ void display_planes(my_radar_t *radar)
         second = radar->clock.seconds;
         if (radar->plane_array[i].state == OPERATIONAL && delay <= second)
             display_sprite(radar->window.wnd, radar->plane_array[i].sprite);
-        if (radar->hitbox == ON)
+        if (radar->hitbox == ON && delay <= second)
             display_rectangle(radar->window.wnd, radar->plane_array[i].hitbox);
     }
 }

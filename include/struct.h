@@ -39,6 +39,7 @@ typedef struct window_s {
 typedef struct my_clock_s {
     sfClock *clock;
     sfTime time;
+    sfText *timer;
     float seconds;
     float delta_time;
 } my_clock_t;
@@ -84,6 +85,7 @@ typedef struct my_radar_s {
     background_t background;
     hitbox_t hitbox;
     grid_t *hash_grid;
+    sfFont *font;
 } my_radar_t;
 
 #endif /* !STRUCT_H_ */

@@ -32,10 +32,18 @@ void init_window(window_t *window)
 }
 
 static
-void init_clock(my_clock_t *clock)
+void init_clock(sfFont *font, my_clock_t *clock)
 {
+    sfVector2f pos_text;
+
     clock->clock = sfClock_create();
     clock->seconds = 0;
+    clock->delta_time = 0;
+    clock->timer = sfText_create(font);
+    sfText_setCharacterSize(clock->timer, SIZE_CARAC);
+    pos_text.x = POS_X_TIMER;
+    pos_text.y = POS_Y_TIMER;
+    sfText_setPosition(clock->timer, pos_text);
 }
 
 static
@@ -47,8 +55,9 @@ void init_background(background_t *background)
 
 void init_csfml(my_radar_t *radar)
 {
+    radar->font = sfFont_createFromFile(FONT_PATH);
     init_window(&radar->window);
-    init_clock(&radar->clock);
+    init_clock(radar->font, &radar->clock);
     init_background(&radar->background);
     radar->plane_texture = sfTexture_createFromFile(PLANE_SPRITE_PATH, NULL);
     radar->plane_array = NULL;

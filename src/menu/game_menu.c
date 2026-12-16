@@ -18,6 +18,7 @@
 #include <CSFML/Audio.h>
 #include <time.h>
 #include <stdio.h>
+#include <unistd.h>
 #include "func_my_radar.h"
 #include "struct.h"
 #include "macro.h"

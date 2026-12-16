@@ -31,6 +31,7 @@ SRC 	=	src/main.c	\
 			src/display/display_sprite.c	\
 			src/display/display_towers.c	\
 			src/display/display_usage.c	\
+			src/display/draw_nb.c	\
 			src/init/init_hash_grid.c	\
 			src/init/init_csfml.c	\
 			src/init/init_plane.c	\

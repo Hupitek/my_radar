@@ -26,4 +26,5 @@ void display_game(my_radar_t *radar)
     display_background(&radar->window, &radar->background);
     display_planes(radar);
     display_towers(radar);
+    draw_nb(radar->window.wnd, radar->clock.timer, (int)radar->clock.seconds);
 }
