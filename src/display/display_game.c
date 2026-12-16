@@ -24,7 +24,6 @@
 void display_game(my_radar_t *radar)
 {
     display_background(&radar->window, &radar->background);
-    display_hash_grid(radar);
     display_planes(radar);
     display_towers(radar);
 }

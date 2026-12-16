@@ -35,7 +35,7 @@ static
 void init_clock(my_clock_t *clock)
 {
     clock->clock = sfClock_create();
-    clock->miliseconds = 0;
+    clock->seconds = 0;
 }
 
 static

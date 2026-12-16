@@ -23,8 +23,13 @@
 
 void display_planes(my_radar_t *radar)
 {
+    int delay = 0;
+    float second = 0;
+
     for (int i = 0; radar->plane_array[i].sprite != NULL; i++) {
-        if (radar->plane_array[i].state == OPERATIONAL)
+        delay = radar->plane_array[i].delay;
+        second = radar->clock.seconds;
+        if (radar->plane_array[i].state == OPERATIONAL && delay <= second)
             display_sprite(radar->window.wnd, radar->plane_array[i].sprite);
         if (radar->hitbox == ON)
             display_rectangle(radar->window.wnd, radar->plane_array[i].hitbox);

@@ -36,6 +36,7 @@ SRC 	=	src/main.c	\
 			src/init/init_plane.c	\
 			src/init/init_tower.c	\
 			src/menu/game_menu.c	\
+			src/movement/move_plane.c	\
 			src/parsing/count_element.c	\
 			src/parsing/fill_array.c	\
 			src/parsing/read_file.c	\

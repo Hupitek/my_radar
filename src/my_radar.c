@@ -28,7 +28,7 @@ int my_radar(char *file_path)
     my_radar_t radar = {0};
 
     init_csfml(&radar);
-    init_hash_grid(&radar);
+    sfClock_start(radar.clock.clock);
     if (read_file(file_path, &radar) == ERROR_EXIT)
         return ERROR_EXIT;
     while (sfRenderWindow_isOpen(radar.window.wnd)) {

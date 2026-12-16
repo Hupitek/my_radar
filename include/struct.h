@@ -39,7 +39,8 @@ typedef struct window_s {
 typedef struct my_clock_s {
     sfClock *clock;
     sfTime time;
-    float miliseconds;
+    float seconds;
+    float delta_time;
 } my_clock_t;
 
 typedef struct plane_s {
@@ -50,7 +51,7 @@ typedef struct plane_s {
     sfIntRect rect;
     state_t state;
     sfRectangleShape *hitbox;
-    int speed;
+    float speed;
     int delay;
 } plane_t;
 

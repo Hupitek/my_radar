@@ -11,7 +11,7 @@
 
 int my_radar(char *file_path);
 void analyse_events_game(my_radar_t *radar);
-int hash_algo(int x, int y);
+unsigned int hash_algo(int x, int y);
 void manage_hitbox(my_radar_t *radar);
 int coision_rectangle(sfRectangleShape *r1, sfRectangleShape *r2);
 void display_background(window_t *window, background_t *background);
@@ -29,6 +29,7 @@ int init_hash_grid(my_radar_t *radar);
 void init_plane(sfTexture *texture, plane_t *plane, char *line);
 void init_tower(sfTexture *texture, tower_t *tower, char *line);
 void game_menu(my_radar_t *radar);
+void move_plane(my_radar_t *radar);
 int count_element(char *path_file, int *nb_plane, int *nb_tower);
 int fill_array(char *file_path, my_radar_t *radar);
 int read_file(char *file_path, my_radar_t *radar);

@@ -23,10 +23,10 @@
 #include "struct.h"
 
 static
-void init_rectangle(sfRectangleShape *rect, sfVector2f pos, sfVector2f size)
+void init_rectangle(sfRectangleShape *rect, sfVector2f *pos, sfVector2f *size)
 {
-    sfRectangleShape_setSize(rect, size);
-    sfRectangleShape_setPosition(rect, pos);
+    sfRectangleShape_setSize(rect, *size);
+    sfRectangleShape_setPosition(rect, *pos);
     sfRectangleShape_setFillColor(rect, sfTransparent);
     sfRectangleShape_setOutlineColor(rect, sfRed);
     sfRectangleShape_setOutlineThickness(rect, 1);
@@ -47,8 +47,8 @@ void init_rect_grid(sfRectangleShape *rect, int nb_rect, int id_rect)
     size.x = WINDOW_WIDTH / (nb_rect / sqrt(nb_rect));
     size.y = WINDOW_HEIGHT / (nb_rect / sqrt(nb_rect));
     pos.x = size.x * col;
-    pos.y = size.y * line;  
-    init_rectangle(rect, pos, size);
+    pos.y = size.y * line;
+    init_rectangle(rect, &pos, &size);
 }
 
 int init_hash_grid(my_radar_t *radar)

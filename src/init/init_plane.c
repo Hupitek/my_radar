@@ -17,10 +17,25 @@
 #include <CSFML/Window/WindowBase.h>
 #include <CSFML/Audio.h>
 #include <time.h>
+#include <math.h>
+#include <stdio.h>
 #include "struct.h"
 #include "macro.h"
 #include "return_macro.h"
 #include "../../lib/my/include/my.h"
+
+static
+void init_movement(plane_t *plane)
+{
+    sfVector2f distance;
+    double norme = 0;
+
+    distance.x = plane->arrival.x - plane->takeof.x;
+    distance.y = plane->arrival.y - plane->takeof.y;
+    norme = sqrt((distance.x * distance.x) + (distance.y * distance.y));
+    plane->movement.x = (float)(distance.x / norme);
+    plane->movement.y = (float)(distance.y / norme);
+}
 
 static
 void init_plane_data(plane_t *plane, char *line)
@@ -31,8 +46,8 @@ void init_plane_data(plane_t *plane, char *line)
     plane->takeof.y = my_getnbr(arg[2]);
     plane->arrival.x = my_getnbr(arg[3]);
     plane->arrival.y = my_getnbr(arg[4]);
-    plane->speed = my_getnbr(arg[5]);
     plane->delay = my_getnbr(arg[6]);
+    plane->speed = my_getnbr(arg[5]);
     free(arg);
 }
 
@@ -58,6 +73,7 @@ void init_plane(sfTexture *texture, plane_t *plane, char *line)
 {
     init_plane_data(plane, line);
     init_hitbox(plane);
+    init_movement(plane);
     plane->sprite = sfSprite_create(texture);
     plane->state = OPERATIONAL;
     sfSprite_setPosition(plane->sprite, plane->takeof);

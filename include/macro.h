@@ -17,6 +17,6 @@
     #define H_FLAG_PATH "src/h_flag.txt"
     #define PRIME_NB_1 73856093
     #define PRIME_NB_2 19349653
-    #define NB_GRID 15 * 15
+    #define NB_GRID 256
 
 #endif /* !MACRO_H_ */

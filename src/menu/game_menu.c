@@ -22,15 +22,20 @@
 #include "struct.h"
 #include "macro.h"
 
+static
+void set_clock(my_radar_t *radar)
+{
+    radar->clock.time = sfClock_getElapsedTime(radar->clock.clock);
+    radar->clock.delta_time = sfTime_asSeconds(radar->clock.time);
+    radar->clock.delta_time -= radar->clock.seconds;
+    radar->clock.seconds = sfTime_asSeconds(radar->clock.time);
+}
+
 void game_menu(my_radar_t *radar)
 {
-    sfVector2f pos;
-
+    set_clock(radar);
     while (sfRenderWindow_pollEvent(radar->window.wnd, &radar->window.event))
         analyse_events_game(radar);
     display_game(radar);
-    for (int i = 0; radar->plane_array[i].sprite != NULL; i++) {
-        pos = sfSprite_getPosition(radar->plane_array[i].sprite);
-        // printf("case: %d\n", hash_algo((int)pos.x, (int)pos.y));
-    }
+    move_plane(radar);
 }
