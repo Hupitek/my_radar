@@ -35,6 +35,7 @@ void set_clock(my_radar_t *radar)
 void game_menu(my_radar_t *radar)
 {
     set_clock(radar);
+    naive_check(radar);
     while (sfRenderWindow_pollEvent(radar->window.wnd, &radar->window.event))
         analyse_events_game(radar);
     display_game(radar);

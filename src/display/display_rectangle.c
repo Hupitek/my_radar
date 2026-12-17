@@ -20,5 +20,6 @@
 
 void display_rectangle(sfRenderWindow *window, sfRectangleShape *rectangle)
 {
-    sfRenderWindow_drawRectangleShape(window, rectangle, NULL);
+    if (rectangle)
+        sfRenderWindow_drawRectangleShape(window, rectangle, NULL);
 }

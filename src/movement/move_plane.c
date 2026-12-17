@@ -21,16 +21,21 @@
 #include "struct.h"
 #include "macro.h"
 #include "return_macro.h"
+#include "func_my_radar.h"
 #include "../../lib/my/include/my.h"
 
 static
 int compare_vector(sfVector2f *v1, sfVector2f *v2)
 {
-    if (v1->x != v2->x)
-        return 1;
-    if (v1->y != v2->y)
-        return 1;
-    return 0;
+    int count = 0;
+
+    if (v1->x > v2->x - 10 && v1->x < v2->x + 10)
+        count++;
+    if (v1->y > v2->y - 10 && v1->y < v2->y + 10)
+        count++;
+    if (count == 2)
+        return 0;
+    return 1;
 }
 
 void aply_movement(plane_t *plane, my_clock_t *clock)
@@ -38,14 +43,20 @@ void aply_movement(plane_t *plane, my_clock_t *clock)
     sfVector2f pos;
     sfVector2f move;
 
-    pos = sfSprite_getPosition(plane->sprite);
-    if (compare_vector(&pos, &plane->arrival) != 0) {
-        move = plane->movement;
-        move.x *= plane->speed * clock->delta_time;
-        move.y *= plane->speed * clock->delta_time;
-        sfSprite_move(plane->sprite, move);
+    if (plane->state == OPERATIONAL) {
         pos = sfSprite_getPosition(plane->sprite);
-        sfRectangleShape_setPosition(plane->hitbox, pos);
+        if (compare_vector(&pos, &plane->arrival) != 0) {
+            move = plane->movement;
+            move.x *= plane->speed * clock->delta_time;
+            move.y *= plane->speed * clock->delta_time;
+            sfSprite_move(plane->sprite, move);
+            pos = sfSprite_getPosition(plane->sprite);
+            sfRectangleShape_setPosition(plane->hitbox, pos);
+        } else {
+            plane->state = DESTROY;
+            destroy_sprite(plane->sprite);
+            destroy_rectangle(plane->hitbox);
+        }
     }
 }
 

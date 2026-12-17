@@ -20,7 +20,11 @@ SRC 	=	src/main.c	\
 			src/action/analyse_events_game.c	\
 			src/action/hash_algo.c	\
 			src/action/manage_hitbox.c	\
+			src/collision/colision_circle_rectangle.c	\
 			src/collision/colision_rectangle.c	\
+			src/collision/naive_check.c	\
+			src/destroy/destroy_rectangle.c	\
+			src/destroy/destroy_sprite.c	\
 			src/display/display_background.c	\
 			src/display/display_circle.c	\
 			src/display/display_game.c	\

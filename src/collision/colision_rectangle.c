@@ -22,7 +22,7 @@
 #include "macro.h"
 #include "return_macro.h"
 
-int coision_rectangle(sfRectangleShape *r1, sfRectangleShape *r2)
+int colision_rectangle(sfRectangleShape *r1, sfRectangleShape *r2)
 {
     sfVector2f a1 = sfRectangleShape_getPosition(r1);
     sfVector2f a2 = sfRectangleShape_getPosition(r2);

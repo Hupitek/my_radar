@@ -20,5 +20,6 @@
 
 void display_sprite(sfRenderWindow *window, sfSprite *sprite)
 {
-    sfRenderWindow_drawSprite(window, sprite, NULL);
+    if (sprite)
+        sfRenderWindow_drawSprite(window, sprite, NULL);
 }

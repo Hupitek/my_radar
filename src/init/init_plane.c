@@ -71,10 +71,17 @@ void init_hitbox(plane_t *plane)
 
 void init_plane(sfTexture *texture, plane_t *plane, char *line)
 {
+    // sfVector2f distance;
+    // double rotation = 0;
+
     init_plane_data(plane, line);
     init_hitbox(plane);
     init_movement(plane);
+    // distance.x = plane->arrival.x - plane->takeof.x;
+    // distance.y = plane->arrival.y - plane->takeof.y;
+    // rotation = atan2(distance.x, distance.y) * (180.0 / M_PI);
     plane->sprite = sfSprite_create(texture);
     plane->state = OPERATIONAL;
     sfSprite_setPosition(plane->sprite, plane->takeof);
+    // sfSprite_setRotation(plane->sprite, rotation);
 }

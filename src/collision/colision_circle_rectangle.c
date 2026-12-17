@@ -17,12 +17,23 @@
 #include <CSFML/Window/WindowBase.h>
 #include <CSFML/Audio.h>
 #include <time.h>
+#include <math.h>
 #include "func_my_radar.h"
 #include "struct.h"
 #include "macro.h"
 #include "return_macro.h"
 
-void colision_circle_rectangle(sfRectangleShape *r, sfCircleShape *c)
+int colision_circle_rectangle(sfRectangleShape *r, sfCircleShape *c)
 {
-    
+    sfVector2f pos_c = sfCircleShape_getPosition(c);
+    sfVector2f pos_r = sfRectangleShape_getPosition(r);
+    sfVector2f size = sfRectangleShape_getSize(r);
+    float radius = sfCircleShape_getRadius(c);
+    float d_x = fabs((pos_c.x - radius) - (pos_r.x - size.x / 2));
+    float d_y = fabs((pos_c.y - radius) - (pos_r.y - size.y / 2));
+    double norme = sqrt((d_x * d_x) + (d_y * d_y));
+ 
+    if (norme <= radius && norme <= radius)
+        return 1;
+    return 0;
 }
