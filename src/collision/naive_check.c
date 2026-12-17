@@ -27,14 +27,10 @@ void manage_colision(plane_t *p1, plane_t *p2, tower_t *tower_array)
     if (p1->state == DESTROY || p2->state == DESTROY)
         return;
     for (int i = 0; tower_array[i].sprite != NULL; i++) {
-        if (colision_circle_rectangle(p1->hitbox, tower_array[i].hitbox) == 1) {
-            printf("sa touche\n");
+        if (colision_circle_rectangle(p1->hitbox, tower_array[i].hitbox) == 1)
             return;
-        }
-        if (colision_circle_rectangle(p2->hitbox, tower_array[i].hitbox) == 1) {
-            printf("sa touche\n");
+        if (colision_circle_rectangle(p2->hitbox, tower_array[i].hitbox) == 1)
             return;
-        }
     }
     if (colision_rectangle(p1->hitbox, p2->hitbox) == 1) {
         destroy_sprite(p1->sprite);

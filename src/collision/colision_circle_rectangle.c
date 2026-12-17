@@ -32,7 +32,7 @@ int colision_circle_rectangle(sfRectangleShape *r, sfCircleShape *c)
     float d_x = fabs((pos_c.x - radius) - (pos_r.x - size.x / 2));
     float d_y = fabs((pos_c.y - radius) - (pos_r.y - size.y / 2));
     double norme = sqrt((d_x * d_x) + (d_y * d_y));
- 
+
     if (norme <= radius && norme <= radius)
         return 1;
     return 0;
