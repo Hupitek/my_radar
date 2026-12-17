@@ -25,7 +25,8 @@
 void display_towers(my_radar_t *radar)
 {
     for (int i = 0; radar->tower_array[i].sprite != NULL; i++) {
-        display_sprite(radar->window.wnd, radar->tower_array[i].sprite);
+        if (radar->display == ON)
+            display_sprite(radar->window.wnd, radar->tower_array[i].sprite);
         if (radar->hitbox == ON)
             display_circle(radar->window.wnd, radar->tower_array[i].hitbox);
     }

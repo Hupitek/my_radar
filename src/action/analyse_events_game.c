@@ -27,4 +27,6 @@ void analyse_events_game(my_radar_t *radar)
         sfRenderWindow_close(radar->window.wnd);
     if (radar->window.event.key.scancode == sfScanL)
         manage_hitbox(radar);
+    if (radar->window.event.key.scancode == sfScanS)
+        manage_display(radar);
 }

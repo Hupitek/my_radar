@@ -84,6 +84,7 @@ typedef struct my_radar_s {
     tower_t *tower_array;
     background_t background;
     hitbox_t hitbox;
+    hitbox_t display;
     grid_t *hash_grid;
     sfFont *font;
 } my_radar_t;

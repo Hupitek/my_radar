@@ -12,6 +12,7 @@
 int my_radar(char *file_path);
 void analyse_events_game(my_radar_t *radar);
 unsigned int hash_algo(int x, int y);
+void manage_display(my_radar_t *radar);
 void manage_hitbox(my_radar_t *radar);
 int colision_circle_rectangle(sfRectangleShape *r, sfCircleShape *c);
 int colision_rectangle(sfRectangleShape *r1, sfRectangleShape *r2);

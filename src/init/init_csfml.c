@@ -64,4 +64,5 @@ void init_csfml(my_radar_t *radar)
     radar->tower_texture = sfTexture_createFromFile(TOWER_SPRITE_PATH, NULL);
     radar->tower_array = NULL;
     radar->hitbox = OFF;
+    radar->display = ON;
 }

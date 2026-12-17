@@ -19,6 +19,7 @@ SRC 	=	src/main.c	\
 			src/my_radar.c	\
 			src/action/analyse_events_game.c	\
 			src/action/hash_algo.c	\
+			src/action/manage_display.c	\
 			src/action/manage_hitbox.c	\
 			src/collision/colision_circle_rectangle.c	\
 			src/collision/colision_rectangle.c	\
