@@ -59,7 +59,7 @@ int check_line(char *line, int *nb_plane, int *nb_tower)
         free(arg);
         return ERROR_EXIT;
     }
-    free(arg);
+    free_array(arg);
     return SUCCESS_EXIT;
 }
 

@@ -24,8 +24,13 @@ SRC 	=	src/main.c	\
 			src/collision/colision_circle_rectangle.c	\
 			src/collision/colision_rectangle.c	\
 			src/collision/naive_check.c	\
+			src/destroy/destroy_all.c	\
+			src/destroy/destroy_circle.c	\
+			src/destroy/destroy_clock.c	\
 			src/destroy/destroy_rectangle.c	\
 			src/destroy/destroy_sprite.c	\
+			src/destroy/destroy_window.c	\
+			src/destroy/free_array.c	\
 			src/display/display_background.c	\
 			src/display/display_circle.c	\
 			src/display/display_game.c	\

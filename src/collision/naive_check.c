@@ -26,7 +26,7 @@ void manage_colision(plane_t *p1, plane_t *p2, tower_t *towers, my_radar_t *r)
 {
     if (p1->state == DESTROY || p2->state == DESTROY)
         return;
-    if (p1->delay <= r->clock.seconds || p2->delay <= r->clock.seconds)
+    if (p1->delay > r->clock.seconds || p2->delay > r->clock.seconds)
         return;
     for (int i = 0; towers[i].sprite != NULL; i++) {
         if (colision_circle_rectangle(p1->hitbox, towers[i].hitbox) == 1)

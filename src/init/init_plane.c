@@ -23,6 +23,7 @@
 #include "macro.h"
 #include "return_macro.h"
 #include "../../lib/my/include/my.h"
+#include "func_my_radar.h"
 
 static
 void init_movement(plane_t *plane)
@@ -48,7 +49,7 @@ void init_plane_data(plane_t *plane, char *line)
     plane->arrival.y = my_getnbr(arg[4]);
     plane->delay = my_getnbr(arg[6]);
     plane->speed = my_getnbr(arg[5]);
-    free(arg);
+    free_array(arg);
 }
 
 static

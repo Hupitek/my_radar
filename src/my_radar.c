@@ -36,5 +36,6 @@ int my_radar(char *file_path)
         game_menu(&radar);
         sfRenderWindow_display(radar.window.wnd);
     }
+    destroy_all(&radar);
     return SUCCESS_EXIT;
 }

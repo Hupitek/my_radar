@@ -21,6 +21,7 @@
 #include "macro.h"
 #include "return_macro.h"
 #include "../../lib/my/include/my.h"
+#include "func_my_radar.h"
 
 static
 void init_tower_data(tower_t *tower, char *line)
@@ -30,7 +31,7 @@ void init_tower_data(tower_t *tower, char *line)
     tower->position.x = my_getnbr(arg[1]);
     tower->position.y = my_getnbr(arg[2]);
     tower->radius = my_getnbr(arg[3]);
-    free(arg);
+    free_array(arg);
 }
 
 static
