@@ -22,14 +22,16 @@
 #include "struct.h"
 #include "macro.h"
 
-void manage_colision(plane_t *p1, plane_t *p2, tower_t *tower_array)
+void manage_colision(plane_t *p1, plane_t *p2, tower_t *towers, my_radar_t *r)
 {
     if (p1->state == DESTROY || p2->state == DESTROY)
         return;
-    for (int i = 0; tower_array[i].sprite != NULL; i++) {
-        if (colision_circle_rectangle(p1->hitbox, tower_array[i].hitbox) == 1)
+    if (p1->delay <= r->clock.seconds || p2->delay <= r->clock.seconds)
+        return;
+    for (int i = 0; towers[i].sprite != NULL; i++) {
+        if (colision_circle_rectangle(p1->hitbox, towers[i].hitbox) == 1)
             return;
-        if (colision_circle_rectangle(p2->hitbox, tower_array[i].hitbox) == 1)
+        if (colision_circle_rectangle(p2->hitbox, towers[i].hitbox) == 1)
             return;
     }
     if (colision_rectangle(p1->hitbox, p2->hitbox) == 1) {
@@ -46,14 +48,11 @@ void manage_colision(plane_t *p1, plane_t *p2, tower_t *tower_array)
 void naive_check(my_radar_t *radar)
 {
     tower_t *tower_array = radar->tower_array;
-    plane_t p1;
-    plane_t p2;
+    plane_t *planes = radar->plane_array;
 
-    for (int i = 0; radar->plane_array[i].sprite != NULL; i++) {
-        p1 = radar->plane_array[i];
-        for (int j = i + 1; radar->plane_array[j].sprite != NULL; j++) {
-            p2 = radar->plane_array[j];
-            manage_colision(&p1, &p2, tower_array);
+    for (int i = 0; planes[i].sprite != NULL; i++) {
+        for (int j = i + 1; planes[j].sprite != NULL; j++) {
+            manage_colision(&planes[i], &planes[j], tower_array, radar);
         }
     }
 }

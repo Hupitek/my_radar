@@ -29,11 +29,11 @@ int colision_circle_rectangle(sfRectangleShape *r, sfCircleShape *c)
     sfVector2f pos_r = sfRectangleShape_getPosition(r);
     sfVector2f size = sfRectangleShape_getSize(r);
     float radius = sfCircleShape_getRadius(c);
-    float d_x = fabs((pos_c.x - radius) - (pos_r.x - size.x / 2));
-    float d_y = fabs((pos_c.y - radius) - (pos_r.y - size.y / 2));
-    double norme = sqrt((d_x * d_x) + (d_y * d_y));
+    float cx = pos_c.x + radius;
+    float cy = pos_c.y + radius;
+    float rx = pos_r.x + size.x / 2;
+    float ry = pos_r.y + size.y / 2;
+    float d = sqrtf((cx - rx) * (cx - rx) + (cy - ry) * (cy - ry));
 
-    if (norme <= radius && norme <= radius)
-        return 1;
-    return 0;
+    return d <= radius;
 }
