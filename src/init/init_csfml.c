@@ -51,6 +51,7 @@ void init_background(background_t *background)
 {
     background->texture = sfTexture_createFromFile(BACKGROUND_PATH, NULL);
     background->sprite = sfSprite_create(background->texture);
+    sfSprite_setTexture(background->sprite, background->texture, true);
 }
 
 void init_csfml(my_radar_t *radar)
