@@ -20,6 +20,7 @@ void naive_check(my_radar_t *radar);
 void destroy_all(my_radar_t *radar);
 void destroy_circle(sfCircleShape *circle);
 void destroy_clock(sfClock *clock);
+void destroy_planes(plane_t *plane_array);
 void destroy_rectangle(sfRectangleShape *rect);
 void destroy_sprite(sfSprite *sprite);
 void destroy_window(sfRenderWindow *window);

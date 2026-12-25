@@ -25,12 +25,16 @@ void destroy_all(my_radar_t *radar)
 {
     destroy_window(radar->window.wnd);
     destroy_clock(radar->clock.clock);
+    destroy_sprite(radar->background.sprite);
+    sfTexture_destroy(radar->background.texture);
     sfTexture_destroy(radar->plane_texture);
     sfTexture_destroy(radar->tower_texture);
     sfFont_destroy(radar->font);
     sfText_destroy(radar->clock.timer);
+    destroy_planes(radar->plane_array);
     for (int i = 0; radar->tower_array[i].sprite != NULL; i++) {
         destroy_sprite(radar->tower_array[i].sprite);
         destroy_circle(radar->tower_array[i].hitbox);
     }
+    free(radar->tower_array);
 }

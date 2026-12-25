@@ -27,6 +27,7 @@ SRC 	=	src/main.c	\
 			src/destroy/destroy_all.c	\
 			src/destroy/destroy_circle.c	\
 			src/destroy/destroy_clock.c	\
+			src/destroy/destroy_planes.c	\
 			src/destroy/destroy_rectangle.c	\
 			src/destroy/destroy_sprite.c	\
 			src/destroy/destroy_window.c	\
