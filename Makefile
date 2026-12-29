@@ -54,7 +54,41 @@ SRC 	=	src/main.c	\
 			src/parsing/read_file.c	\
 
 TEST_SRC	=	src/my_radar.c	\
+				src/action/analyse_events_game.c	\
+				src/action/hash_algo.c	\
+				src/action/manage_display.c	\
+				src/action/manage_hitbox.c	\
+				src/collision/colision_circle_rectangle.c	\
+				src/collision/colision_rectangle.c	\
+				src/collision/naive_check.c	\
+				src/destroy/destroy_all.c	\
+				src/destroy/destroy_circle.c	\
+				src/destroy/destroy_clock.c	\
+				src/destroy/destroy_planes.c	\
+				src/destroy/destroy_rectangle.c	\
+				src/destroy/destroy_sprite.c	\
+				src/destroy/destroy_window.c	\
+				src/destroy/free_array.c	\
+				src/display/display_background.c	\
+				src/display/display_circle.c	\
+				src/display/display_game.c	\
+				src/display/display_h_flag.c	\
+				src/display/display_hash_grid.c	\
+				src/display/display_planes.c	\
+				src/display/display_rectangle.c	\
+				src/display/display_sprite.c	\
+				src/display/display_towers.c	\
+				src/display/display_usage.c	\
+				src/display/draw_nb.c	\
+				src/init/init_hash_grid.c	\
 				src/init/init_csfml.c	\
+				src/init/init_plane.c	\
+				src/init/init_tower.c	\
+				src/menu/game_menu.c	\
+				src/movement/move_plane.c	\
+				src/parsing/count_element.c	\
+				src/parsing/fill_array.c	\
+				src/parsing/read_file.c	\
 
 OBJ_DIR	=	obj
 
@@ -122,7 +156,7 @@ sudo:	$(NAME)
 .NOTPARALLEL: unit_tests
 unit_tests: CC = gcc
 unit_tests: $(OBJ) $(NAME)
-	@$(CC) -o $(TEST_NAME) $(TEST_SRC) test/unit_test.c $(CFLAGS) $(LDFLAGS) $(LDLIBS) --coverage -lcriterion
+	@$(CC) -o $(TEST_NAME) $(TEST_SRC) test/unit_test.c $(CFLAGS) $(LDFLAGS) $(LDLIBS) $(GFLAGS) --coverage -lcriterion
 	@make --no-print-directory display_complete param="Unit test"
 
 .NOTPARALLEL: tests_run
