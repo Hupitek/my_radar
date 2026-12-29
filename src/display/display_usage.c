@@ -30,7 +30,7 @@ int display_usage(void)
         return ERROR_EXIT;
     size = read(fd, buff, 32);
     while (size > 0) {
-        my_putstr(buff);
+        my_putstr_error(buff);
         my_memset(buff);
         size = read(fd, buff, 32);
     }
