@@ -463,13 +463,13 @@ Test(count_element, missing_file, .init = quiet)
     cr_assert_eq(count_element("nothing_here", &planes, &towers), ERROR_EXIT);
 }
 
-Test(count_element, missing_file_prints_usage, .init = cr_redirect_stdout)
+Test(count_element, missing_file_prints_usage, .init = cr_redirect_stderr)
 {
     int planes = 0;
     int towers = 0;
 
     count_element("nothing_here", &planes, &towers);
-    cr_assert_stdout_eq_str("./my_radar: bad arguments: 0 given but 84 is "
+    cr_assert_stderr_eq_str("./my_radar: bad arguments: 0 given but 84 is "
         "required\nretry with -h\n");
 }
 
@@ -688,10 +688,10 @@ Test(init_csfml, default_values, .init = quiet)
     cr_assert_eq(radar.clock.seconds, 0);
 }
 
-Test(display_usage, output, .init = cr_redirect_stdout)
+Test(display_usage, output, .init = cr_redirect_stderr)
 {
     cr_assert_eq(display_usage(), SUCCESS_EXIT);
-    cr_assert_stdout_eq_str("./my_radar: bad arguments: 0 given but 84 is "
+    cr_assert_stderr_eq_str("./my_radar: bad arguments: 0 given but 84 is "
         "required\nretry with -h\n");
 }
 
@@ -895,15 +895,25 @@ Test(destroy_all, full_radar, .init = quiet)
 
 Test(free_array, empty)
 {
-    free_array(calloc(1, sizeof(char *)));
+    char **array = malloc(sizeof(char *));
+
+    cr_assert_not_null(array);
+    array[0] = NULL;
+    free_array(array);
 }
 
 Test(free_array, words)
 {
-    char **array = calloc(3, sizeof(char *));
+    char **array = malloc(sizeof(char *) * 3);
 
-    array[0] = strdup("hello");
-    array[1] = strdup("world");
+    cr_assert_not_null(array);
+    array[0] = malloc(sizeof(char) * 6);
+    array[1] = malloc(sizeof(char) * 6);
+    array[2] = NULL;
+    cr_assert_not_null(array[0]);
+    cr_assert_not_null(array[1]);
+    strcpy(array[0], "hello");
+    strcpy(array[1], "world");
     free_array(array);
 }
 
